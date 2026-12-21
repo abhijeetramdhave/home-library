@@ -42,13 +42,13 @@
   .bar select{font:inherit;font-size:13px;padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
   .count{color:var(--muted);font-size:13px}
   main{padding:22px 0 60px}
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:16px}
-  .card{display:flex;gap:14px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px;
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(330px,100%),1fr));gap:16px}
+  .card{min-width:0;display:flex;gap:14px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px;
     box-shadow:var(--shadow);cursor:pointer;transition:transform .12s,border-color .12s}
   .card:hover{transform:translateY(-2px);border-color:var(--accent)}
   .cover{flex:0 0 92px;height:132px;border-radius:6px;overflow:hidden;background:var(--chip);display:flex;align-items:center;justify-content:center}
   .cover img{width:100%;height:100%;object-fit:cover}
-  .info{min-width:0;display:flex;flex-direction:column;gap:3px}
+  .info{min-width:0;flex:1;overflow-wrap:anywhere;display:flex;flex-direction:column;gap:3px}
   .title{font:600 16px/1.3 Georgia,"Noto Serif Devanagari",serif;margin:0}
   .en{color:var(--muted);font-size:13px;font-style:italic}
   .meta{font-size:13px;margin-top:4px}
@@ -68,6 +68,10 @@
   .detail dt{color:var(--muted)}
   .detail dd{margin:0}
   dialog{position:fixed} dialog .close{position:absolute;right:12px;top:10px;border:0;background:transparent;font-size:24px;color:var(--muted)}
+  html,body{overflow-x:hidden}
+  @media (max-width:600px){ .wrap{padding:0 12px} .cover{flex-basis:72px;height:104px} .card{padding:12px;gap:12px}
+    .top{gap:10px} .tools button{padding:6px 9px;font-size:12px} .search input{font-size:16px}
+    .bar select{font-size:12px} .chip{padding:4px 10px;font-size:12px} .detail{padding:20px 16px} .detail dl{width:100%} }
   @media (max-width:600px){ .detail{flex-direction:column;align-items:center} .detail .cover{flex-basis:auto;width:180px;height:260px}
     .grid{grid-template-columns:1fr} .brand h1{font-size:20px} }
   .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 16px;border-radius:8px;font-size:13px;opacity:0;transition:opacity .2s;pointer-events:none}

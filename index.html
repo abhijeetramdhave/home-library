@@ -146,7 +146,7 @@
     <div class="form-body">
       <div class="photo">
         <div class="cover" id="fCover" title="Choose a cover photo"></div>
-        <input type="file" id="fPhoto" accept="image/*" capture="environment" hidden>
+        <input type="file" id="fPhoto" accept="image/*" hidden>
         <button type="button" id="fPick">Take or choose photo</button>
         <button type="button" id="fScan" class="btn-primary" disabled>Scan cover</button>
         <div class="hint">Scanning fills in the details. Check them before saving.</div>
@@ -316,7 +316,14 @@
     if (ed) { $('dlg').close(); openForm(ed.dataset.id); return; }
     if (e.target === $('dlg') || e.target.closest('.close')) $('dlg').close();
   });
-  document.addEventListener('keydown', e => { if (e.key === '/' && document.activeElement !== $('q')) { e.preventDefault(); $('q').focus(); } });
+  // "/" jumps to search, but never while typing in a field or when a popup is open.
+  document.addEventListener('keydown', e => {
+    if (e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey) return;
+    const el = e.target;
+    if (el && (el.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName))) return;
+    if (document.querySelector('dialog[open]')) return;
+    e.preventDefault(); $('q').focus();
+  });
 
   $('exportBtn').addEventListener('click', () => {
     const blob = new Blob([JSON.stringify(books, null, 2)], { type: 'application/json' });
